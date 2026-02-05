@@ -42,45 +42,64 @@
 
 <!-- NAVBAR -->
 <header class="fixed top-0 w-full bg-white shadow z-50">
-  <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+  <div class="max-w-7xl mx-auto flex items-center justify-between px-4 md:px-6 py-2 md:py-3">
     <!-- Logo -->
     <div class="flex items-center">
-      <img src="icons/logo.jpeg" alt="Âncora Seguros" class="h-16 w-auto" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
-      <h1 class="text-2xl font-bold text-azulEscuro hidden">Âncora Seguros</h1>
+      <img src="icons/logo.jpeg" alt="Âncora Seguros" class="h-16 md:h-20 w-auto" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+      <h1 class="text-xl md:text-2xl font-bold text-azulEscuro hidden">Âncora Seguros</h1>
     </div>
 
+    <!-- Menu Desktop -->
     <nav class="hidden md:flex space-x-6 items-center">
-      <a href="#sobre" class="hover:text-azulMar">Sobre Nós</a>
-      <a href="#servicos" class="hover:text-azulMar">Serviços</a>
-      <a href="#porque" class="hover:text-azulMar">Por que escolher-nos</a>
-      <a href="#contacto" class="hover:text-azulMar">Contacte-nos</a>
-      <a href="#" onclick="openModal()" class="bg-dourado text-white px-4 py-2 rounded hover:opacity-90">
+      <a href="#sobre" class="hover:text-azulMar transition">Sobre Nós</a>
+      <a href="#servicos" class="hover:text-azulMar transition">Serviços</a>
+      <a href="#porque" class="hover:text-azulMar transition">Por que escolher-nos</a>
+      <a href="#contacto" class="hover:text-azulMar transition">Contacte-nos</a>
+      <a href="#" onclick="openModal(event)" class="bg-dourado text-white px-4 py-2 rounded hover:opacity-90 transition">
         Peça seu orçamento
       </a>
     </nav>
+
+    <!-- Botão Menu Mobile -->
+    <button id="menuToggle" class="md:hidden text-azulEscuro p-2 hover:bg-gray-100 rounded transition">
+      <i data-lucide="menu" class="w-7 h-7"></i>
+    </button>
   </div>
+
+  <!-- Menu Mobile -->
+  <nav id="mobileMenu" class="hidden md:hidden bg-white border-t shadow-lg">
+    <div class="flex flex-col space-y-1 px-4 py-4">
+      <a href="#sobre" class="py-3 hover:bg-gray-50 px-4 rounded transition">Sobre Nós</a>
+      <a href="#servicos" class="py-3 hover:bg-gray-50 px-4 rounded transition">Serviços</a>
+      <a href="#porque" class="py-3 hover:bg-gray-50 px-4 rounded transition">Por que escolher-nos</a>
+      <a href="#contacto" class="py-3 hover:bg-gray-50 px-4 rounded transition">Contacte-nos</a>
+      <a href="#" onclick="openModal(event)" class="bg-dourado text-white px-4 py-3 rounded text-center hover:opacity-90 transition mt-2">
+        Peça seu orçamento
+      </a>
+    </div>
+  </nav>
 </header>
 
 <!-- HERO / SLIDES -->
-<section class="mt-20">
-  <div class="swiper h-[80vh]">
+<section class="mt-20 md:mt-24">
+  <div class="swiper h-[60vh] md:h-[80vh]">
     <div class="swiper-wrapper">
 
       <!-- Slide 1 -->
       <div class="swiper-slide bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1605902711622-cfb43c4437d1?w=1920')">
         <div class="h-full bg-black/50 flex items-center">
-          <div class="max-w-4xl mx-auto text-white px-6" data-aos="fade-up">
-            <h2 class="text-4xl md:text-5xl font-bold mb-4">
+          <div class="max-w-4xl mx-auto text-white px-4 md:px-6" data-aos="fade-up">
+            <h2 class="text-3xl md:text-5xl font-bold mb-3 md:mb-4">
               Protegemos o que é mais importante
             </h2>
-            <p class="mb-6 text-lg">
+            <p class="mb-4 md:mb-6 text-base md:text-lg">
               Soluções completas em seguros para você, sua família e seu negócio.
             </p>
-            <div class="space-x-4">
-              <a href="#contacto" class="inline-block bg-azulMar px-6 py-3 rounded text-white hover:opacity-90">
+            <div class="flex flex-col sm:flex-row gap-3 sm:space-x-4">
+              <a href="#contacto" class="inline-block bg-azulMar px-6 py-3 rounded text-white hover:opacity-90 text-center transition">
                 Fale com um corretor
               </a>
-              <a href="#" onclick="openModal()" class="inline-block border border-white px-6 py-3 rounded hover:bg-white hover:text-azulEscuro transition">
+              <a href="#" onclick="openModal(event)" class="inline-block border-2 border-white px-6 py-3 rounded hover:bg-white hover:text-azulEscuro text-center transition">
                 Peça sua cotação
               </a>
             </div>
@@ -91,15 +110,15 @@
       <!-- Slide 2 -->
       <div class="swiper-slide bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1920')">
         <div class="h-full bg-black/50 flex items-center">
-          <div class="max-w-4xl mx-auto text-white px-6">
-            <h2 class="text-4xl md:text-5xl font-bold mb-4">
+          <div class="max-w-4xl mx-auto text-white px-4 md:px-6">
+            <h2 class="text-3xl md:text-5xl font-bold mb-3 md:mb-4">
               Seguro Automóvel
             </h2>
-            <p class="mb-6 text-lg">
+            <p class="mb-4 md:mb-6 text-base md:text-lg">
               Proteja seu veículo com as melhores coberturas do mercado.
             </p>
-            <div class="space-x-4">
-              <a href="#servicos" class="inline-block bg-dourado px-6 py-3 rounded text-white hover:opacity-90">
+            <div>
+              <a href="#servicos" class="inline-block bg-dourado px-6 py-3 rounded text-white hover:opacity-90 transition">
                 Saiba mais
               </a>
             </div>
@@ -110,15 +129,15 @@
       <!-- Slide 3 -->
       <div class="swiper-slide bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920')">
         <div class="h-full bg-black/50 flex items-center">
-          <div class="max-w-4xl mx-auto text-white px-6">
-            <h2 class="text-4xl md:text-5xl font-bold mb-4">
+          <div class="max-w-4xl mx-auto text-white px-4 md:px-6">
+            <h2 class="text-3xl md:text-5xl font-bold mb-3 md:mb-4">
               Seguro Residencial
             </h2>
-            <p class="mb-6 text-lg">
+            <p class="mb-4 md:mb-6 text-base md:text-lg">
               Seu lar merece a melhor proteção. Conte conosco!
             </p>
-            <div class="space-x-4">
-              <a href="#servicos" class="inline-block bg-dourado px-6 py-3 rounded text-white hover:opacity-90">
+            <div>
+              <a href="#servicos" class="inline-block bg-dourado px-6 py-3 rounded text-white hover:opacity-90 transition">
                 Conheça os planos
               </a>
             </div>
@@ -129,15 +148,15 @@
       <!-- Slide 4 -->
       <div class="swiper-slide bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1920')">
         <div class="h-full bg-black/50 flex items-center">
-          <div class="max-w-4xl mx-auto text-white px-6">
-            <h2 class="text-4xl md:text-5xl font-bold mb-4">
+          <div class="max-w-4xl mx-auto text-white px-4 md:px-6">
+            <h2 class="text-3xl md:text-5xl font-bold mb-3 md:mb-4">
               Seguro de Vida
             </h2>
-            <p class="mb-6 text-lg">
+            <p class="mb-4 md:mb-6 text-base md:text-lg">
               Tranquilidade e segurança para você e sua família.
             </p>
-            <div class="space-x-4">
-              <a href="#contacto" class="inline-block bg-azulMar px-6 py-3 rounded text-white hover:opacity-90">
+            <div>
+              <a href="#contacto" class="inline-block bg-azulMar px-6 py-3 rounded text-white hover:opacity-90 transition">
                 Fale conosco
               </a>
             </div>
@@ -151,43 +170,43 @@
     <div class="swiper-pagination"></div>
     
     <!-- Navegação -->
-    <div class="swiper-button-next !text-dourado"></div>
-    <div class="swiper-button-prev !text-dourado"></div>
+    <div class="swiper-button-next !text-dourado hidden md:flex"></div>
+    <div class="swiper-button-prev !text-dourado hidden md:flex"></div>
   </div>
 </section>
 
 <!-- SOBRE NÓS -->
-<section id="sobre" class="py-20 bg-gray-50">
-  <div class="max-w-6xl mx-auto px-6">
-    <div class="grid md:grid-cols-2 gap-12 items-center">
+<section id="sobre" class="py-12 md:py-20 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-4 md:px-6">
+    <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
       
       <!-- Texto à esquerda -->
       <div data-aos="fade-right">
-        <h3 class="text-3xl font-bold text-azulEscuro mb-6">Sobre a Âncora Seguros</h3>
-        <p class="text-lg leading-relaxed mb-4">
+        <h3 class="text-2xl md:text-3xl font-bold text-azulEscuro mb-4 md:mb-6">Sobre a Âncora Seguros</h3>
+        <p class="text-base md:text-lg leading-relaxed mb-3 md:mb-4">
           A Âncora Seguros atua com compromisso, transparência e confiança,
           oferecendo soluções personalizadas para proteger o que realmente importa.
         </p>
-        <p class="text-lg leading-relaxed mb-4">
+        <p class="text-base md:text-lg leading-relaxed mb-4 md:mb-6">
           Com anos de experiência no mercado, somos referência em seguros em Moçambique,
           sempre priorizando o atendimento de excelência e a satisfação dos nossos clientes.
         </p>
-        <a href="#contacto" class="inline-block bg-azulMar text-white px-6 py-3 rounded hover:opacity-90 transition mt-4">
+        <a href="#contacto" class="inline-block bg-azulMar text-white px-6 py-3 rounded hover:opacity-90 transition">
           Fale Conosco
         </a>
       </div>
 
       <!-- Imagem/Ícone à direita -->
-      <div data-aos="fade-left" class="flex justify-center">
+      <div data-aos="fade-left" class="flex justify-center order-first md:order-last">
         <!-- Opção 1: Com imagem personalizada -->
         <img src="icons/logo.jpeg" alt="Sobre Âncora Seguros" class="rounded-lg shadow-xl w-full max-w-md" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
         
         <!-- Opção 2: Ícone ilustrativo (fallback) -->
-        <div class="hidden flex-col items-center justify-center bg-azulEscuro/5 rounded-lg p-12 w-full max-w-md">
-          <div class="bg-azulMar/10 p-8 rounded-full mb-6">
-            <i data-lucide="shield-check" class="w-32 h-32 text-azulMar"></i>
+        <div class="hidden flex-col items-center justify-center bg-azulEscuro/5 rounded-lg p-8 md:p-12 w-full max-w-md">
+          <div class="bg-azulMar/10 p-6 md:p-8 rounded-full mb-4 md:mb-6">
+            <i data-lucide="shield-check" class="w-24 h-24 md:w-32 md:h-32 text-azulMar"></i>
           </div>
-          <p class="text-center text-azulEscuro font-semibold text-xl">
+          <p class="text-center text-azulEscuro font-semibold text-lg md:text-xl">
             Proteção e Confiança
           </p>
         </div>
@@ -198,91 +217,91 @@
 </section>
 
 <!-- SERVIÇOS -->
-<section id="servicos" class="py-20">
-  <div class="max-w-6xl mx-auto px-6">
-    <h3 class="text-3xl font-bold text-center text-azulEscuro mb-12" data-aos="fade-up">
+<section id="servicos" class="py-12 md:py-20">
+  <div class="max-w-6xl mx-auto px-4 md:px-6">
+    <h3 class="text-2xl md:text-3xl font-bold text-center text-azulEscuro mb-8 md:mb-12" data-aos="fade-up">
       Nossos Serviços
     </h3>
 
-    <div class="grid md:grid-cols-3 gap-8">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
       <!-- Seguro Automóvel -->
-      <div class="bg-white shadow-lg p-8 rounded-lg text-center hover:shadow-xl transition" data-aos="zoom-in">
+      <div class="bg-white shadow-lg p-6 md:p-8 rounded-lg text-center hover:shadow-xl transition" data-aos="zoom-in">
         <div class="flex justify-center mb-4">
-          <div class="bg-azulMar/10 p-4 rounded-full">
-            <i data-lucide="car" class="w-12 h-12 text-azulMar"></i>
+          <div class="bg-azulMar/10 p-3 md:p-4 rounded-full">
+            <i data-lucide="car" class="w-10 h-10 md:w-12 md:h-12 text-azulMar"></i>
           </div>
         </div>
-        <h4 class="font-bold text-xl mb-3 text-azulEscuro">Seguro Automóvel</h4>
-        <p class="text-gray-600">Proteção completa para o seu veículo com coberturas personalizadas.</p>
+        <h4 class="font-bold text-lg md:text-xl mb-2 md:mb-3 text-azulEscuro">Seguro Automóvel</h4>
+        <p class="text-sm md:text-base text-gray-600">Proteção completa para o seu veículo com coberturas personalizadas.</p>
       </div>
 
       <!-- Seguro de Vida -->
-      <div class="bg-white shadow-lg p-8 rounded-lg text-center hover:shadow-xl transition" data-aos="zoom-in" data-aos-delay="100">
+      <div class="bg-white shadow-lg p-6 md:p-8 rounded-lg text-center hover:shadow-xl transition" data-aos="zoom-in" data-aos-delay="100">
         <div class="flex justify-center mb-4">
-          <div class="bg-azulMar/10 p-4 rounded-full">
-            <i data-lucide="heart-pulse" class="w-12 h-12 text-azulMar"></i>
+          <div class="bg-azulMar/10 p-3 md:p-4 rounded-full">
+            <i data-lucide="heart-pulse" class="w-10 h-10 md:w-12 md:h-12 text-azulMar"></i>
           </div>
         </div>
-        <h4 class="font-bold text-xl mb-3 text-azulEscuro">Seguro de Vida</h4>
-        <p class="text-gray-600">Tranquilidade e proteção financeira para você e sua família.</p>
+        <h4 class="font-bold text-lg md:text-xl mb-2 md:mb-3 text-azulEscuro">Seguro de Vida</h4>
+        <p class="text-sm md:text-base text-gray-600">Tranquilidade e proteção financeira para você e sua família.</p>
       </div>
 
       <!-- Seguro Residencial -->
-      <div class="bg-white shadow-lg p-8 rounded-lg text-center hover:shadow-xl transition" data-aos="zoom-in" data-aos-delay="200">
+      <div class="bg-white shadow-lg p-6 md:p-8 rounded-lg text-center hover:shadow-xl transition sm:col-span-2 lg:col-span-1" data-aos="zoom-in" data-aos-delay="200">
         <div class="flex justify-center mb-4">
-          <div class="bg-azulMar/10 p-4 rounded-full">
-            <i data-lucide="home" class="w-12 h-12 text-azulMar"></i>
+          <div class="bg-azulMar/10 p-3 md:p-4 rounded-full">
+            <i data-lucide="home" class="w-10 h-10 md:w-12 md:h-12 text-azulMar"></i>
           </div>
         </div>
-        <h4 class="font-bold text-xl mb-3 text-azulEscuro">Seguro Residencial</h4>
-        <p class="text-gray-600">Seu lar protegido contra imprevistos e sinistros.</p>
+        <h4 class="font-bold text-lg md:text-xl mb-2 md:mb-3 text-azulEscuro">Seguro Residencial</h4>
+        <p class="text-sm md:text-base text-gray-600">Seu lar protegido contra imprevistos e sinistros.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- POR QUE ESCOLHER -->
-<section id="porque" class="py-20 bg-azulEscuro">
-  <div class="max-w-6xl mx-auto px-6">
-    <h3 class="text-3xl font-bold text-center text-white mb-12" data-aos="fade-up">
+<section id="porque" class="py-12 md:py-20 bg-azulEscuro">
+  <div class="max-w-6xl mx-auto px-4 md:px-6">
+    <h3 class="text-2xl md:text-3xl font-bold text-center text-white mb-8 md:mb-12" data-aos="fade-up">
       Por que escolher-nos
     </h3>
 
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
       <!-- Card 1 -->
-      <div class="bg-white/10 backdrop-blur p-6 rounded-lg text-white text-center hover:bg-white/20 transition" data-aos="fade-up">
-        <div class="flex justify-center mb-4">
-          <i data-lucide="user-check" class="w-10 h-10 text-dourado"></i>
+      <div class="bg-white/10 backdrop-blur p-5 md:p-6 rounded-lg text-white text-center hover:bg-white/20 transition" data-aos="fade-up">
+        <div class="flex justify-center mb-3 md:mb-4">
+          <i data-lucide="user-check" class="w-8 h-8 md:w-10 md:h-10 text-dourado"></i>
         </div>
-        <h4 class="font-bold text-lg mb-2">Atendimento Personalizado</h4>
-        <p class="text-sm text-gray-300">Cada cliente é único e merece atenção especial</p>
+        <h4 class="font-bold text-base md:text-lg mb-2">Atendimento Personalizado</h4>
+        <p class="text-xs md:text-sm text-gray-300">Cada cliente é único e merece atenção especial</p>
       </div>
 
       <!-- Card 2 -->
-      <div class="bg-white/10 backdrop-blur p-6 rounded-lg text-white text-center hover:bg-white/20 transition" data-aos="fade-up" data-aos-delay="100">
-        <div class="flex justify-center mb-4">
-          <i data-lucide="zap" class="w-10 h-10 text-dourado"></i>
+      <div class="bg-white/10 backdrop-blur p-5 md:p-6 rounded-lg text-white text-center hover:bg-white/20 transition" data-aos="fade-up" data-aos-delay="100">
+        <div class="flex justify-center mb-3 md:mb-4">
+          <i data-lucide="zap" class="w-8 h-8 md:w-10 md:h-10 text-dourado"></i>
         </div>
-        <h4 class="font-bold text-lg mb-2">Rapidez e Confiança</h4>
-        <p class="text-sm text-gray-300">Processos ágeis sem burocracia desnecessária</p>
+        <h4 class="font-bold text-base md:text-lg mb-2">Rapidez e Confiança</h4>
+        <p class="text-xs md:text-sm text-gray-300">Processos ágeis sem burocracia desnecessária</p>
       </div>
 
       <!-- Card 3 -->
-      <div class="bg-white/10 backdrop-blur p-6 rounded-lg text-white text-center hover:bg-white/20 transition" data-aos="fade-up" data-aos-delay="200">
-        <div class="flex justify-center mb-4">
-          <i data-lucide="handshake" class="w-10 h-10 text-dourado"></i>
+      <div class="bg-white/10 backdrop-blur p-5 md:p-6 rounded-lg text-white text-center hover:bg-white/20 transition" data-aos="fade-up" data-aos-delay="200">
+        <div class="flex justify-center mb-3 md:mb-4">
+          <i data-lucide="handshake" class="w-8 h-8 md:w-10 md:h-10 text-dourado"></i>
         </div>
-        <h4 class="font-bold text-lg mb-2">Parcerias Sólidas</h4>
-        <p class="text-sm text-gray-300">Trabalhamos com as melhores seguradoras</p>
+        <h4 class="font-bold text-base md:text-lg mb-2">Parcerias Sólidas</h4>
+        <p class="text-xs md:text-sm text-gray-300">Trabalhamos com as melhores seguradoras</p>
       </div>
 
       <!-- Card 4 -->
-      <div class="bg-white/10 backdrop-blur p-6 rounded-lg text-white text-center hover:bg-white/20 transition" data-aos="fade-up" data-aos-delay="300">
-        <div class="flex justify-center mb-4">
-          <i data-lucide="award" class="w-10 h-10 text-dourado"></i>
+      <div class="bg-white/10 backdrop-blur p-5 md:p-6 rounded-lg text-white text-center hover:bg-white/20 transition" data-aos="fade-up" data-aos-delay="300">
+        <div class="flex justify-center mb-3 md:mb-4">
+          <i data-lucide="award" class="w-8 h-8 md:w-10 md:h-10 text-dourado"></i>
         </div>
-        <h4 class="font-bold text-lg mb-2">Experiência no Mercado</h4>
-        <p class="text-sm text-gray-300">Anos de atuação e clientes satisfeitos</p>
+        <h4 class="font-bold text-base md:text-lg mb-2">Experiência no Mercado</h4>
+        <p class="text-xs md:text-sm text-gray-300">Anos de atuação e clientes satisfeitos</p>
       </div>
     </div>
   </div>
@@ -290,32 +309,32 @@
 
 <!-- MODAL ORÇAMENTO -->
 <div id="modalOrcamento" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 px-4">
-  <div class="bg-white rounded-lg max-w-md w-full p-8 relative" data-aos="zoom-in">
-    <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+  <div class="bg-white rounded-lg max-w-md w-full p-6 md:p-8 relative max-h-[90vh] overflow-y-auto">
+    <button onclick="closeModal()" class="absolute top-3 right-3 md:top-4 md:right-4 text-gray-500 hover:text-gray-700">
       <i data-lucide="x" class="w-6 h-6"></i>
     </button>
 
-    <h3 class="text-2xl font-bold text-azulEscuro mb-6">Peça seu Orçamento</h3>
+    <h3 class="text-xl md:text-2xl font-bold text-azulEscuro mb-4 md:mb-6">Peça seu Orçamento</h3>
 
-    <form class="space-y-4">
+    <form class="space-y-3 md:space-y-4">
       <div>
         <label class="block text-sm font-medium mb-1">Nome Completo</label>
-        <input type="text" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-azulMar" placeholder="Seu nome" required>
+        <input type="text" class="w-full border border-gray-300 rounded px-3 md:px-4 py-2 text-sm md:text-base focus:outline-none focus:border-azulMar" placeholder="Seu nome" required>
       </div>
 
       <div>
         <label class="block text-sm font-medium mb-1">Email</label>
-        <input type="email" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-azulMar" placeholder="seu@email.com" required>
+        <input type="email" class="w-full border border-gray-300 rounded px-3 md:px-4 py-2 text-sm md:text-base focus:outline-none focus:border-azulMar" placeholder="seu@email.com" required>
       </div>
 
       <div>
         <label class="block text-sm font-medium mb-1">Telefone</label>
-        <input type="tel" class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-azulMar" placeholder="+258 XX XXX XXXX" required>
+        <input type="tel" class="w-full border border-gray-300 rounded px-3 md:px-4 py-2 text-sm md:text-base focus:outline-none focus:border-azulMar" placeholder="+258 XX XXX XXXX" required>
       </div>
 
       <div>
         <label class="block text-sm font-medium mb-1">Tipo de Seguro</label>
-        <select class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-azulMar" required>
+        <select class="w-full border border-gray-300 rounded px-3 md:px-4 py-2 text-sm md:text-base focus:outline-none focus:border-azulMar" required>
           <option value="">Selecione...</option>
           <option value="automovel">Seguro Automóvel</option>
           <option value="vida">Seguro de Vida</option>
@@ -326,19 +345,156 @@
 
       <div>
         <label class="block text-sm font-medium mb-1">Mensagem (opcional)</label>
-        <textarea class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-azulMar" rows="3" placeholder="Detalhes adicionais..."></textarea>
+        <textarea class="w-full border border-gray-300 rounded px-3 md:px-4 py-2 text-sm md:text-base focus:outline-none focus:border-azulMar" rows="3" placeholder="Detalhes adicionais..."></textarea>
       </div>
 
-      <button type="submit" class="w-full bg-dourado text-white py-3 rounded font-medium hover:opacity-90 transition">
+      <button type="submit" class="w-full bg-dourado text-white py-2 md:py-3 rounded font-medium hover:opacity-90 transition">
         Enviar Pedido
       </button>
     </form>
   </div>
 </div>
 
+<!-- CONTACTE-NOS -->
+<section id="contacto" class="py-12 md:py-20 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-4 md:px-6">
+    <h3 class="text-2xl md:text-3xl font-bold text-center text-azulEscuro mb-8 md:mb-12" data-aos="fade-up">
+      Contacte-nos
+    </h3>
+
+    <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+      
+      <!-- Informações de Contato -->
+      <div data-aos="fade-right">
+        <h4 class="text-xl md:text-2xl font-bold text-azulEscuro mb-6">Entre em contacto</h4>
+        <p class="text-gray-600 mb-6">
+          Estamos prontos para atendê-lo. Entre em contacto através dos nossos canais ou preencha o formulário ao lado.
+        </p>
+
+        <div class="space-y-4">
+          <!-- Telefone -->
+          <div class="flex items-start space-x-4">
+            <div class="bg-azulMar/10 p-3 rounded-full flex-shrink-0">
+              <i data-lucide="phone" class="w-6 h-6 text-azulMar"></i>
+            </div>
+            <div>
+              <h5 class="font-semibold text-azulEscuro mb-1">Telefone</h5>
+              <p class="text-gray-600">+258 84 123 4567</p>
+              <p class="text-gray-600">+258 21 123 456</p>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="flex items-start space-x-4">
+            <div class="bg-azulMar/10 p-3 rounded-full flex-shrink-0">
+              <i data-lucide="mail" class="w-6 h-6 text-azulMar"></i>
+            </div>
+            <div>
+              <h5 class="font-semibold text-azulEscuro mb-1">Email</h5>
+              <p class="text-gray-600">geral@ancoraseguros.co.mz</p>
+              <p class="text-gray-600">atendimento@ancoraseguros.co.mz</p>
+            </div>
+          </div>
+
+          <!-- Endereço -->
+          <div class="flex items-start space-x-4">
+            <div class="bg-azulMar/10 p-3 rounded-full flex-shrink-0">
+              <i data-lucide="map-pin" class="w-6 h-6 text-azulMar"></i>
+            </div>
+            <div>
+              <h5 class="font-semibold text-azulEscuro mb-1">Endereço</h5>
+              <p class="text-gray-600">Av. Julius Nyerere, nº 123</p>
+              <p class="text-gray-600">Maputo, Moçambique</p>
+            </div>
+          </div>
+
+          <!-- Horário -->
+          <div class="flex items-start space-x-4">
+            <div class="bg-azulMar/10 p-3 rounded-full flex-shrink-0">
+              <i data-lucide="clock" class="w-6 h-6 text-azulMar"></i>
+            </div>
+            <div>
+              <h5 class="font-semibold text-azulEscuro mb-1">Horário de Atendimento</h5>
+              <p class="text-gray-600">Segunda a Sexta: 08h00 - 17h00</p>
+              <p class="text-gray-600">Sábado: 08h00 - 13h00</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Redes Sociais -->
+        <div class="mt-8">
+          <h5 class="font-semibold text-azulEscuro mb-4">Siga-nos</h5>
+          <div class="flex space-x-4">
+            <a href="#" class="bg-azulMar/10 p-3 rounded-full hover:bg-azulMar hover:text-white transition">
+              <i data-lucide="facebook" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="bg-azulMar/10 p-3 rounded-full hover:bg-azulMar hover:text-white transition">
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="bg-azulMar/10 p-3 rounded-full hover:bg-azulMar hover:text-white transition">
+              <i data-lucide="linkedin" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="bg-azulMar/10 p-3 rounded-full hover:bg-azulMar hover:text-white transition">
+              <i data-lucide="twitter" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulário de Contato -->
+      <div data-aos="fade-left">
+        <div class="bg-white shadow-lg rounded-lg p-6 md:p-8">
+          <h4 class="text-xl font-bold text-azulEscuro mb-6">Envie-nos uma mensagem</h4>
+          
+          <form class="space-y-4" onsubmit="handleContactSubmit(event)">
+            <div>
+              <label class="block text-sm font-medium mb-2">Nome Completo *</label>
+              <input type="text" class="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-azulMar transition" placeholder="Seu nome" required>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium mb-2">Email *</label>
+                <input type="email" class="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-azulMar transition" placeholder="seu@email.com" required>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium mb-2">Telefone *</label>
+                <input type="tel" class="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-azulMar transition" placeholder="+258 XX XXX XXXX" required>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium mb-2">Assunto *</label>
+              <select class="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-azulMar transition" required>
+                <option value="">Selecione...</option>
+                <option value="orcamento">Pedido de Orçamento</option>
+                <option value="duvida">Dúvida sobre Seguros</option>
+                <option value="reclamacao">Reclamação</option>
+                <option value="sugestao">Sugestão</option>
+                <option value="outro">Outro</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium mb-2">Mensagem *</label>
+              <textarea class="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:border-azulMar transition" rows="5" placeholder="Escreva sua mensagem aqui..." required></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-dourado text-white py-3 rounded font-medium hover:opacity-90 transition">
+              Enviar Mensagem
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer class="bg-gray-900 text-white py-6 text-center">
-  <p>© 2026 Âncora Seguros. Todos os direitos reservados.</p>
+  <p class="text-sm md:text-base">© 2026 Âncora Seguros. Todos os direitos reservados.</p>
 </footer>
 
 <!-- SCRIPTS -->
@@ -376,18 +532,49 @@
   // Inicializar ícones Lucide
   lucide.createIcons();
 
+  // Menu Mobile Toggle
+  document.getElementById('menuToggle').addEventListener('click', function() {
+    const mobileMenu = document.getElementById('mobileMenu');
+    const icon = this.querySelector('i');
+    
+    mobileMenu.classList.toggle('hidden');
+    
+    // Trocar ícone
+    if (mobileMenu.classList.contains('hidden')) {
+      icon.setAttribute('data-lucide', 'menu');
+    } else {
+      icon.setAttribute('data-lucide', 'x');
+    }
+    lucide.createIcons();
+  });
+
+  // Fechar menu ao clicar em um link
+  document.querySelectorAll('#mobileMenu a').forEach(link => {
+    link.addEventListener('click', function() {
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuToggle = document.getElementById('menuToggle');
+      const icon = menuToggle.querySelector('i');
+      
+      mobileMenu.classList.add('hidden');
+      icon.setAttribute('data-lucide', 'menu');
+      lucide.createIcons();
+    });
+  });
+
   // Funções do Modal
-  function openModal() {
+  function openModal(event) {
     event.preventDefault();
     const modal = document.getElementById('modalOrcamento');
     modal.classList.remove('hidden');
     modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
   }
 
   function closeModal() {
     const modal = document.getElementById('modalOrcamento');
     modal.classList.add('hidden');
     modal.classList.remove('flex');
+    document.body.style.overflow = 'auto';
   }
 
   // Fechar modal ao clicar fora
@@ -396,6 +583,24 @@
       closeModal();
     }
   });
+
+  // Fechar modal com tecla ESC
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeModal();
+    }
+  });
+
+  // Função para tratar envio do formulário de contato
+  function handleContactSubmit(event) {
+    event.preventDefault();
+    
+    // Aqui você pode adicionar a lógica de envio do formulário
+    // Por enquanto, apenas mostra uma mensagem de sucesso
+    
+    alert('Mensagem enviada com sucesso! Entraremos em contacto em breve.');
+    event.target.reset();
+  }
 </script>
 
 </body>
